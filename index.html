@@ -1,33 +1,45 @@
 <!doctype html>
+<!--
+  hi there, source reader.
+
+  every word in the intro is a note. turn the sound on and hover them,
+  or press the button: hedwig's theme, one word at a time.
+
+  - mateus
+-->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/x-icon" href="/coutinho98.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#FBFBFB" />
-    <script>
-      try {
-        if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark')
-      } catch {}
-    </script>
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)" />
     <meta
       name="description"
       content="I'm Mateus, a fullstack developer from Salvador, Brazil. Building products from database to interface with React, TypeScript, NestJS, Prisma and Python."
     />
-    <meta property="og:title" content="mateus." />
+    <meta property="og:title" content="Mateus Couto, fullstack developer" />
     <meta
       property="og:description"
       content="I'm Mateus, a fullstack developer from Salvador, Brazil. Building products from database to interface with React, TypeScript, NestJS, Prisma and Python."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="mateus." />
+    <meta property="og:site_name" content="Mateus Couto" />
+    <meta property="og:url" content="https://coutinho98.github.io/" />
+    <meta property="og:image" content="https://coutinho98.github.io/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mateus Couto, fullstack developer from Salvador, Brazil." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mateus Couto, fullstack developer" />
+    <meta name="twitter:description" content="Fullstack developer from Salvador, Brazil. React, TypeScript, NestJS, Prisma and Python." />
+    <meta name="twitter:image" content="https://coutinho98.github.io/og.png" />
+    <link rel="canonical" href="https://coutinho98.github.io/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
-      rel="stylesheet"
-    />
-    <title>mateus.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Geist:wght@400;600&display=swap" rel="stylesheet" />
+    <title>Mateus Couto</title>
   </head>
   <body>
     <div id="root"></div>

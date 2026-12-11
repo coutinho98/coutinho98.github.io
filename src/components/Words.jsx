@@ -1,29 +1,23 @@
 import { Fragment } from 'react'
 import { playThemeNote, playThemeChord } from '../lib/pentatonic'
-import { noteClass } from '../lib/noteClass'
 
-const Words = ({ text, offset = 0, interaction = 'full', activeStep }) => {
+// each word is one note of the theme; the one being sung gets the browser's own <mark>
+const Words = ({ text, offset = 0, activeStep }) => {
   const words = text.split(' ')
-  return (
-    <>
-      {words.map((w, i) => (
-        <Fragment key={i}>
-          <span
-            className={noteClass(activeStep !== undefined && activeStep === offset + i)}
-            onMouseEnter={() => interaction === 'full' && playThemeNote(offset + i)}
-            onClick={(e) => {
-              if (interaction === 'none') return
-              e.stopPropagation()
-              playThemeChord(offset + i)
-            }}
-          >
-            {w}
-          </span>
-          {i < words.length - 1 ? ' ' : null}
-        </Fragment>
-      ))}
-    </>
-  )
+  return words.map((w, i) => {
+    const step = offset + i
+    return (
+      <Fragment key={i}>
+        <span
+          onMouseEnter={() => playThemeNote(step)}
+          onClick={() => playThemeChord(step)}
+        >
+          {activeStep === step ? <mark>{w}</mark> : w}
+        </span>
+        {i < words.length - 1 ? ' ' : null}
+      </Fragment>
+    )
+  })
 }
 
 export default Words
