@@ -14,6 +14,7 @@
   --select-ink: #fffbf4;
   --sel: #0a84ff;
   --map-ink: #3d2817;
+  --flower-rest: #2f6bff;
   --sel-band: rgba(10, 132, 255, 0.24);
   --sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --notes: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
@@ -33,6 +34,7 @@
     --select-ink: #0c0c0c;
     --sel: #3d9bff;
     --map-ink: #d9b88f;
+    --flower-rest: #4d82ff;
     --sel-band: rgba(61, 155, 255, 0.32);
   }
 }
@@ -551,6 +553,65 @@ a:hover .g-word > span::before {
   from { scale: 0; }
 }
 
+/* ---------- the plastic object in the corner ---------- */
+
+/* a plastic object in WebGL (see Corner.jsx and lib/plastic.js), posed in
+   the bottom right corner; it can be spun by dragging */
+.corner {
+  display: none;
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  width: calc(2 * clamp(150px, 33.3vw - 190px, 380px));
+  aspect-ratio: 1;
+  translate: 25% 50%;
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .corner {
+    display: block;
+  }
+}
+
+.corner canvas {
+  position: absolute;
+  inset: -20%; /* MARGIN in plastic.js: room for the tilt and the glitch */
+  width: 140%;
+  height: 140%;
+}
+
+/* where it can be grabbed: round the object, lifted into view (its pose's
+   lift in plastic.js) */
+.grip {
+  position: absolute;
+  left: 0;
+  top: -14%;
+  width: 74%;
+  height: 74%;
+  border-radius: 50%;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+}
+
+.grip.grabbing {
+  cursor: grabbing;
+}
+
+/* without WebGL: a flat flower, turning */
+.flower {
+  width: 100%;
+  height: 100%;
+  background: var(--flower-rest);
+  mask: url('/flower.svg') center / contain no-repeat;
+  animation: turn 90s linear infinite;
+}
+
+@keyframes turn {
+  to { rotate: 360deg; }
+}
+
 /* ---------- project screenshots thrown in from the left ---------- */
 
 .shots {
@@ -637,6 +698,10 @@ span.hold {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .flower {
+    animation: none;
+  }
+
   .intro .word.sung .ch,
   .intro .word:hover .ch {
     translate: none;

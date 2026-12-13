@@ -5,6 +5,7 @@ import Hero from './components/Hero'
 import Projects from './components/Projects'
 import Preview from './components/Preview'
 import Footprints from './components/Footprints'
+import Corner from './components/Corner'
 import Selection from './components/Selection'
 
 const initialLang = () => {
@@ -62,6 +63,7 @@ function App() {
 
   return (
     <main ref={main}>
+      <Corner />
       <Preview />
       <Footprints host={main} />
       <div className="stack">

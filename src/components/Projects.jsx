@@ -35,6 +35,7 @@ const Out = ({ p, chord, className, children }) => {
       rel="noreferrer"
       data-shot={p.shot}
       data-title={p.shot ? p.label : undefined}
+      data-object={p.id}
       onMouseEnter={() => {
         playThemeChord(chord)
         setOn(true)
