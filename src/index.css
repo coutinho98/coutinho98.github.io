@@ -562,7 +562,9 @@ a:hover .g-word > span::before {
   position: fixed;
   right: 0;
   bottom: 0;
-  width: calc(2 * clamp(150px, 33.3vw - 190px, 380px));
+  /* by the width, as the margin beside the text allows, but no more than a
+     short screen's height can take */
+  width: calc(2 * clamp(160px, min(36vw - 190px, 42vh), 600px));
   aspect-ratio: 1;
   translate: 25% 50%;
   pointer-events: none;
