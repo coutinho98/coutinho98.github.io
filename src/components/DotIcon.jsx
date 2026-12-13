@@ -1,26 +1,13 @@
 import { useEffect, useRef } from 'react'
+import { SHAPES, strokeDots } from '../lib/shapes'
 
-// Icons made of dots, brought over from TK7's dock: one per project. The strokes are Lucide's,
-// with a dot every ~2.8 units along each one. When `on`, the dots animate in a
+// Icons made of dots, brought over from TK7's dock: one per project (strokes in
+// lib/shapes), with a dot every ~2.8 units along each one. When `on`, the dots animate in a
 // way that suits the icon (see MOTION), easing in and out so nothing jumps.
-const SHAPES = {
-  // Sensei, math: a sigma (Lucide's)
-  sensei: [
-    'M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2',
-  ],
-  tk7: null, // drawn straight on a grid (see GRID)
-  // Shadys Viewer, JSON: a pair of braces (Lucide's)
-  viewer: [
-    'M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1',
-    'M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1',
-  ],
-  // Shadys Downloader: the tray, then the arrow head and its shaft (Lucide's download)
-  downloader: ['M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4', 'm7 10 5 5 5-5', 'M12 15V3'],
-}
 
-// TK7, workouts: Lucide's dumbbell is diagonal and turns to mush in dots, so this
-// one (the same as TK7's dock) is drawn on a grid: lying down, the bar in the
-// middle and two plates on each side, one column of dots each
+// TK7, workouts: in a small icon the dumbbell is drawn straight on a grid
+// (as in TK7's dock): the bar in the middle and two plates on each side, one
+// column of dots each
 const G = 3
 const column = (x, n) => Array.from({ length: n }, (_, k) => ({ x, y: 12 + (k - (n - 1) / 2) * G, p: 0, f: 0 }))
 const GRID = {
@@ -39,26 +26,7 @@ const mod = (a, n) => ((a % n) + n) % n
 const smooth = (k) => k * k * (3 - 2 * k)
 
 const cache = {}
-// dots along the strokes: { x, y, p (which stroke), f (0 to 1 along it) }
-const iconPoints = (name) => {
-  if (cache[name]) return cache[name]
-  if (GRID[name]) return (cache[name] = GRID[name])
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
-  const pts = []
-  SHAPES[name].forEach((d, p) => {
-    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path')
-    path.setAttribute('d', d)
-    svg.appendChild(path)
-    const len = path.getTotalLength()
-    const n = Math.max(1, Math.round(len / SPACING))
-    const count = len < 0.5 ? 1 : /z$/i.test(d) ? n : n + 1
-    for (let i = 0; i < count; i++) {
-      const q = path.getPointAtLength((len * i) / n)
-      pts.push({ x: q.x, y: q.y, p, f: count > 1 ? i / n : 0 })
-    }
-  })
-  return (cache[name] = pts)
-}
+const iconPoints = (name) => (cache[name] ??= GRID[name] ?? strokeDots(SHAPES[name], SPACING))
 
 // per dot: [dx, dy (icon units), opacity, size (1 = normal)]; `a` (0 to 1) is
 // how much of the motion applies
