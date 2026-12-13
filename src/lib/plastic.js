@@ -65,11 +65,68 @@ const flower = () =>
     return [Math.cos(a) * r, Math.sin(a) * r]
   })
 
-// a fat sigma
-const sigma = () => [
-  [-0.62, -0.9], [0.64, -0.9], [0.64, -0.58], [-0.1, -0.58], [0.3, 0.0],
-  [-0.1, 0.58], [0.62, 0.58], [0.62, 0.9], [-0.62, 0.9], [-0.62, 0.66], [-0.08, 0.0], [-0.62, -0.66],
-]
+// a line drawn with a round pen: the outline of a stroke along points, round
+// at the ends and on the outside of each bend, sharp on the inside
+const arc = (c, from, to, r, n) => {
+  let d = to - from
+  if (d > Math.PI) d -= 2 * Math.PI
+  if (d < -Math.PI) d += 2 * Math.PI
+  return Array.from({ length: n + 1 }, (_, i) => {
+    const a = from + (d * i) / n
+    return [c[0] + Math.cos(a) * r, c[1] + Math.sin(a) * r]
+  })
+}
+const pen = (points, r) => {
+  const dir = (a, b) => {
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1])
+    return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]
+  }
+  const ang = ([x, y]) => Math.atan2(y, x)
+  const left = []
+  const right = []
+  const last = points.length - 1
+  for (let i = 0; i <= last; i++) {
+    const p = points[i]
+    const d1 = dir(points[Math.max(0, i - 1)], points[Math.max(1, i)])
+    const d2 = dir(points[Math.min(last - 1, i)], points[Math.min(last, i + 1)])
+    const n1 = [-d1[1], d1[0]]
+    const n2 = [-d2[1], d2[0]]
+    if (i === 0 || i === last) {
+      const n = i === 0 ? n2 : n1
+      left.push([p[0] + n[0] * r, p[1] + n[1] * r])
+      right.push([p[0] - n[0] * r, p[1] - n[1] * r])
+      continue
+    }
+    const k = (2 * r) / ((n1[0] + n2[0]) ** 2 + (n1[1] + n2[1]) ** 2)
+    const miter = [(n1[0] + n2[0]) * k, (n1[1] + n2[1]) * k]
+    if (d1[0] * d2[1] - d1[1] * d2[0] > 0) {
+      // turning left: the left side is inside
+      left.push([p[0] + miter[0], p[1] + miter[1]])
+      right.push(...arc(p, ang([-n1[0], -n1[1]]), ang([-n2[0], -n2[1]]), r, 10))
+    } else {
+      right.push([p[0] - miter[0], p[1] - miter[1]])
+      left.push(...arc(p, ang(n1), ang(n2), r, 10))
+    }
+  }
+  const end = points[last]
+  const nEnd = ang([-dir(points[last - 1], end)[1], dir(points[last - 1], end)[0]])
+  const start = points[0]
+  const nStart = ang([-dir(start, points[1])[1], dir(start, points[1])[0]])
+  const cap = (c, from, n) =>
+    Array.from({ length: n - 1 }, (_, i) => {
+      const a = from - (Math.PI * (i + 1)) / n
+      return [c[0] + Math.cos(a) * r, c[1] + Math.sin(a) * r]
+    })
+  return [...left, ...cap(end, nEnd, 12), ...right.reverse(), ...cap(start, nStart + Math.PI, 12)]
+}
+
+// a sigma, as the icon in the list draws it: a top bar with its end turned
+// down, a fold to the middle and back, and a bottom bar with its end turned up
+const sigma = () =>
+  pen(
+    [[18, 7], [18, 4], [6.5, 4], [11.2, 12], [6.5, 20], [18, 20], [18, 17]].map(([x, y]) => [(x - 12.25) / 8.6, (12 - y) / 8.6]),
+    1.45 / 8.6,
+  )
 
 // the eye: an almond with pointed corners, its upper lid, and lashes
 const EYE_TOP = (x) => 0.56 * Math.pow(1 - x * x, 0.8)
