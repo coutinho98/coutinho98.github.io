@@ -105,14 +105,16 @@ const Preview = () => {
     const resize = () => {
       dpr = Math.min(1.5, window.devicePixelRatio || 1)
       vh = window.innerHeight
-      // the windows only fly in the margin left of the text (plus room to fall
-      // away), so the layers cover just that strip, not the whole screen
+      // the trail only ever sits in the margin left of the text, so its layer
+      // covers just that strip; the moving layer spans the whole width, as
+      // windows let go keep drifting right while they fall
       const column = document.querySelector('main')?.getBoundingClientRect()
-      vw = Math.min(window.innerWidth, Math.round((column ? column.left : window.innerWidth / 2) + 260))
-      for (const c of [canvas, trail]) {
-        c.width = Math.round(vw * dpr)
+      const strip = Math.min(window.innerWidth, Math.round((column ? column.left : window.innerWidth / 2) + 40))
+      vw = window.innerWidth
+      for (const [c, w] of [[canvas, vw], [trail, strip]]) {
+        c.width = Math.round(w * dpr)
         c.height = Math.round(vh * dpr)
-        c.style.width = `${vw}px`
+        c.style.width = `${w}px`
       }
       tctx = trail.getContext('2d')
       cur = null
