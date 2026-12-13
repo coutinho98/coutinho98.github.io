@@ -129,6 +129,9 @@ if (typeof window !== 'undefined') {
 
 const withCtx = (fn) => {
   if (state.muted) return false
+  // before any click or key the browser won't let it sound anyway: don't pay
+  // for starting the audio engine on a mere hover (it made the first one stutter)
+  if (!ctx && performance.now() - lastGesture >= 1000) return false
   const c = ensureCtx()
   if (!c) return false
   const run = () => {
