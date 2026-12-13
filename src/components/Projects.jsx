@@ -91,7 +91,7 @@ const Projects = ({ t }) => (
       <ul className="projects">
         {projects.map((p, i) => (
           <li key={p.id}>
-            <Out p={p} chord={chords[i]} className="item">
+            <Out p={p} chord={chords[i]} className={`item ${p.tint}`}>
               <Name p={p} delay={440 + i * 60} />
               <span className="what"><Swap>{t.projects[p.id]}</Swap></span>
             </Out>
