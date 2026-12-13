@@ -9,6 +9,8 @@ const content = {
     role: 'Fullstack Developer',
     location: 'Salvador, BR',
     inbox: 'My inbox is always open',
+    oath: 'I solemnly swear that I am up to no good',
+    managed: 'Mischief managed.',
     dm: 'quick dm;',
     intro: [
       ['I build web apps from database to interface.', 'Mostly React, TypeScript, NestJS and Prisma.'],
@@ -37,6 +39,8 @@ const content = {
     role: 'Desenvolvedor Fullstack',
     location: 'Salvador, BR',
     inbox: 'Minha caixa de entrada está sempre aberta',
+    oath: 'Juro solenemente não fazer nada de bom',
+    managed: 'Malfeito feito.',
     dm: 'me chama;',
     intro: [
       ['Construo apps web do banco até a interface.', 'Principalmente React, TypeScript, NestJS e Prisma.'],

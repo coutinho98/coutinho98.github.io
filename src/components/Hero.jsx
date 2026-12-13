@@ -2,8 +2,12 @@ import Glitch from './Glitch'
 import Hold from './Hold'
 import Swap from './Swap'
 import Words from './Words'
+import { use } from 'react'
 import { getSound, playMelody, setMuted } from '../lib/pentatonic'
 import { useActiveStep } from '../lib/useSound'
+import { useMischief } from '../lib/mischief'
+import { Ghost } from '../lib/swap'
+import Write from './Write'
 
 // reaching out starts the theme: the page sings while the new tab or the mail app opens
 const sing = () => {
@@ -17,6 +21,18 @@ const links = [
   { label: 'github', href: 'https://github.com/coutinho98' },
   { label: 'linkedin', href: 'https://www.linkedin.com/in/mateus-couto-027a2b220/' },
 ]
+
+// the handwritten note over the email: while the theme plays it swears the
+// oath, then says mischief managed, then writes itself back
+const Note = ({ l, phase }) => {
+  const ghost = use(Ghost)
+  const text = phase === 'oath' ? l.oath : phase === 'managed' ? l.managed : l.inbox
+  return (
+    <p className={phase === 'oath' || phase === 'managed' ? 'note sworn' : 'note'}>
+      {phase === 'rest' || ghost ? <Swap>{l.inbox}</Swap> : <Write key={text}>{text}</Write>}
+    </p>
+  )
+}
 
 // in december the first letter of the greeting wears a santa hat
 const december = new Date().getMonth() === 11
@@ -42,6 +58,7 @@ const sentencesOf = (t) => {
 
 const Hero = ({ t, langSwitch }) => {
   const activeStep = useActiveStep()
+  const phase = useMischief()
 
   return (
     <header className="hero">
@@ -81,7 +98,7 @@ const Hero = ({ t, langSwitch }) => {
         {(l) => (
           <>
             <div>
-              <p className="note"><Swap>{l.inbox}</Swap></p>
+              <Note l={l} phase={phase} />
               <a className="link" href="mailto:mateuscouto98@outlook.com" onClick={sing}>
                 <Glitch key={l.email} delay={300}>{l.email}</Glitch>
               </a>
