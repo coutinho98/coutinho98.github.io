@@ -122,7 +122,9 @@ const DotIcon = ({ name, on = false, size = 20, icon = 16, className }) => {
       const a = reduce ? 0 : s.amt
 
       ctx.clearRect(0, 0, size, size)
-      ctx.fillStyle = getComputedStyle(canvas).color
+      // reading the color is a style lookup: only while it may be changing
+      if (!s.color || t < s.until) s.color = getComputedStyle(canvas).color
+      ctx.fillStyle = s.color
       for (const pt of dots) {
         const [dx, dy, alpha, r] = move(pt, s.time, a)
         if (alpha <= 0.01) continue
