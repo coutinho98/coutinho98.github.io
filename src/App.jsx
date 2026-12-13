@@ -1,7 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import content from './content'
+import { startSwap } from './lib/swap'
 import Hero from './components/Hero'
 import Projects from './components/Projects'
+import Preview from './components/Preview'
+import Selection from './components/Selection'
 
 const initialLang = () => {
   const hash = location.hash.slice(1)
@@ -18,6 +21,7 @@ const initialLang = () => {
 function App() {
   const [lang, setLang] = useState(initialLang)
   const t = content[lang]
+  const main = useRef(null)
 
   useEffect(() => {
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en'
@@ -43,6 +47,7 @@ function App() {
               title={name}
               onClick={(e) => {
                 e.preventDefault()
+                startSwap() // translated text rolls into place (see Swap)
                 setLang(code)
               }}
             >
@@ -55,11 +60,13 @@ function App() {
   )
 
   return (
-    <main>
+    <main ref={main}>
+      <Preview />
       <div className="stack">
         <Hero t={t} langSwitch={langSwitch} />
         <Projects t={t} />
       </div>
+      <Selection host={main} />
     </main>
   )
 }

@@ -1,3 +1,6 @@
+import Glitch from './Glitch'
+import Hold from './Hold'
+import Swap from './Swap'
 import Words from './Words'
 import { getSound, playMelody, setMuted } from '../lib/pentatonic'
 import { useActiveStep } from '../lib/useSound'
@@ -27,15 +30,18 @@ const SantaHat = () => (
   </svg>
 )
 
+// the intro as sentences, each with the theme step of its first word
+const sentencesOf = (t) => {
+  let offset = 0
+  return t.intro.flat().map((text) => {
+    const start = offset
+    offset += text.split(' ').length
+    return { text, start }
+  })
+}
+
 const Hero = ({ t, langSwitch }) => {
   const activeStep = useActiveStep()
-  const sentences = t.intro.flat()
-  let offset = 0
-  const starts = sentences.map((sentence) => {
-    const start = offset
-    offset += sentence.split(' ').length
-    return start
-  })
 
   return (
     <header className="hero">
@@ -43,42 +49,56 @@ const Hero = ({ t, langSwitch }) => {
         <div className="row">
           <h1>
             <span className="first">
-              {t.greeting[0]}
+              <Glitch key={t.greeting} delay={60}>{t.greeting[0]}</Glitch>
               {december ? <SantaHat /> : null}
             </span>
-            {t.greeting.slice(1)}
+            <Glitch key={t.greeting} delay={75}>{t.greeting.slice(1)}</Glitch>
           </h1>
           {langSwitch}
         </div>
-        <div className="row">
-          <p className="muted">{t.role}</p>
-          <p className="soft">{t.location}</p>
-        </div>
+        <Hold className="sub" layer="row" t={t}>
+          {(l) => (
+            <>
+              <p className="muted"><Swap>{l.role}</Swap></p>
+              <p className="soft"><Swap>{l.location}</Swap></p>
+            </>
+          )}
+        </Hold>
       </div>
 
-      <p className="intro reveal">
-        {sentences.map((sentence, i) => (
-          <span key={i}>
-            <Words text={sentence} offset={starts[i]} activeStep={activeStep} />
-            {i < sentences.length - 1 ? ' ' : null}
-          </span>
-        ))}
-      </p>
+      <Hold as="p" className="intro reveal" t={t}>
+        {(l) =>
+          sentencesOf(l).map(({ text, start }, i, all) => (
+            <span key={i}>
+              <Words text={text} offset={start} activeStep={activeStep} />
+              {i < all.length - 1 ? ' ' : null}
+            </span>
+          ))
+        }
+      </Hold>
 
-      <div className="contact reveal">
-        <div>
-          <p className="note">{t.inbox}</p>
-          <a className="link" href="mailto:mateuscouto98@outlook.com" onClick={sing}>{t.email}</a>
-        </div>
-        <nav aria-label={t.contact} className="row-inline">
-          <span className="muted">{t.dm}</span>
-          {links.map(({ label, href }) => (
-            <a key={label} className="link" href={href} target="_blank" rel="noreferrer" onClick={sing}>
-              {label}
-            </a>
-          ))}
-        </nav>
-      </div>
+      <Hold className="contact reveal" layer="contact-in" t={t}>
+        {(l) => (
+          <>
+            <div>
+              <p className="note"><Swap>{l.inbox}</Swap></p>
+              <a className="link" href="mailto:mateuscouto98@outlook.com" onClick={sing}>
+                <Glitch key={l.email} delay={300}>{l.email}</Glitch>
+              </a>
+            </div>
+            <nav aria-label={l.contact} className="row-inline">
+              <Hold as="span" className="muted" t={l}>
+                {(m) => <Swap>{m.dm}</Swap>}
+              </Hold>
+              {links.map(({ label, href }, i) => (
+                <a key={label} className="link" href={href} target="_blank" rel="noreferrer" onClick={sing}>
+                  <Glitch delay={360 + i * 60}>{label}</Glitch>
+                </a>
+              ))}
+            </nav>
+          </>
+        )}
+      </Hold>
     </header>
   )
 }
