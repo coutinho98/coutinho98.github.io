@@ -30,7 +30,7 @@ const content = {
       clips: 'AI clips from livestreams',
       mercado: 'point of sale & stock',
     },
-    email: 'Send me an email',
+    email: 'Email',
     contact: 'Contact',
   },
   pt: {
@@ -61,7 +61,7 @@ const content = {
       clips: 'cortes de lives com IA',
       mercado: 'PDV e estoque',
     },
-    email: 'Enviar um e-mail',
+    email: 'E-mail',
     contact: 'Contato',
   },
 }

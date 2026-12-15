@@ -30,7 +30,8 @@ Every word of the intro is a note: hovering or tapping the 30-word intro plays H
 ## Brand Commitments
 
 - Name: Mateus Couto. Handle: coutinho98.
-- Contact: GitHub (coutinho98), LinkedIn (mateus-couto-027a2b220), email mateuscouto98@outlook.com, not written out on the page (a plain `mailto:` link labelled Email).
+- Page order: intro, where I've worked, what I've built, then contact last as the closing call to action (the page fits one screen, so contact is still in the first screen).
+- Contact: GitHub (coutinho98), LinkedIn (mateus-couto-027a2b220), email mateuscouto98@outlook.com, not written out on the page (a plain `mailto:` link labelled Email, on one line with GitHub and LinkedIn).
 - The user wants the page to feel like a plain HTML document: very simple, nothing that reads as generic AI-made design.
 
 ## Evidence on Hand

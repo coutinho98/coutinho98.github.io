@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import content from './content'
 import { startSwap } from './lib/swap'
 import Hero from './components/Hero'
+import Contact from './components/Contact'
 import Projects from './components/Projects'
 import Preview from './components/Preview'
 import Footprints from './components/Footprints'
@@ -69,6 +70,7 @@ function App() {
       <div className="stack">
         <Hero t={t} langSwitch={langSwitch} />
         <Projects t={t} />
+        <Contact t={t} />
       </div>
       <Selection host={main} />
     </main>
