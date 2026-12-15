@@ -9,6 +9,20 @@
 -->
 <html lang="en">
   <head>
+    <script>
+      // this page has no service worker; on localhost another project's (a PWA
+      // run on the same port) can linger and serve its stale modules in place
+      // of these. Drop it and load once more, now from the dev server.
+      // (vite.config.js does the same from the server side)
+      if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && navigator.serviceWorker) {
+        navigator.serviceWorker.getRegistrations().then(async (regs) => {
+          if (!regs.length) return
+          await Promise.all(regs.map((r) => r.unregister()))
+          if (window.caches) for (const key of await caches.keys()) await caches.delete(key)
+          if (navigator.serviceWorker.controller) location.reload()
+        })
+      }
+    </script>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/x-icon" href="/coutinho98.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
