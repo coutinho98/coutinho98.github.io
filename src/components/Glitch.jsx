@@ -2,8 +2,10 @@ import { Fragment } from 'react'
 
 // text whose letters flash in color as they arrive, and again when their link
 // is hovered. The letters arrive slightly out of order, so it reads as a glitch.
-const Glitch = ({ children: text, delay = 0 }) => {
-  let k = 0
+// offset: the letters before this text in the same link, so one glitch runs on
+// through both
+const Glitch = ({ children: text, delay = 0, offset = 0 }) => {
+  let k = offset
   const words = text.split(' ')
   return (
     <span className="glitch">
@@ -15,7 +17,7 @@ const Glitch = ({ children: text, delay = 0 }) => {
               {Array.from(word, (ch, c) => {
                 const n = k++
                 const style = {
-                  '--d': `${delay + n * 7 + ((n * 7) % 3) * 12}ms`,
+                  '--d': `${delay + n * 4 + ((n * 7) % 3) * 8}ms`,
                   '--h': `${(n * 37) % 360}deg`,
                   '--r': n,
                 }

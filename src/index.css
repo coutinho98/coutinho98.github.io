@@ -172,7 +172,7 @@ main {
   box-shadow: 0 0 0 3px var(--wash);
 }
 
-/* in a project row the whole row is washed, so the name only takes the color */
+/* in a project or job row the name is not washed: the row's text glitches */
 a.item:hover .link,
 a.item:focus-visible .link {
   background: none;
@@ -284,7 +284,7 @@ h1 {
   transition: background-color 200ms ease;
 }
 
-/* the four colors of the badges, for hovers and the sung words */
+/* the four tints, for hovers and the sung words */
 .indigo { --tint: #4f46e5; }
 .rose { --tint: #e11d48; }
 .green { --tint: #059669; }
@@ -297,23 +297,7 @@ h1 {
   .amber { --tint: #fcd34d; }
 }
 
-/* each project hovers in the color of its badge: name, icon and a soft wash */
-
-.item:hover,
-.item:focus-visible {
-  background: color-mix(in oklab, var(--tint) 9%, transparent);
-}
-
-.item:focus-visible {
-  outline-color: var(--tint);
-}
-
-a.item:hover .link,
-a.item:focus-visible .link,
-a.item:hover .arrow,
-a.item:focus-visible .arrow {
-  color: var(--tint);
-}
+/* a row takes no color on hover: its whole text glitches instead (see Glitch) */
 
 /* it takes the whole rest of the row: sized to its text alone it can come up
    a hair short once the text has risen in letter by letter (see Swap), and
@@ -342,7 +326,15 @@ section {
 
 .jobs {
   display: grid;
-  gap: 0.25rem;
+  gap: 0.1rem;
+}
+
+/* a job's dates, in the corner where a project has its icon */
+.when {
+  flex: none;
+  margin-left: auto;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .projects {
@@ -357,40 +349,6 @@ section {
   min-width: 0;
 }
 
-.badge {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 18px;
-  height: 18px;
-  border-radius: 5px;
-  font-size: 10px;
-  font-weight: 600;
-  line-height: 1;
-  color: #fff;
-  user-select: none;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -1.5px 0 rgba(0, 0, 0, 0.28),
-    0 2px 4px rgba(0, 0, 0, 0.16);
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.28);
-}
-
-.badge.indigo {
-  background: linear-gradient(#6366f1, #2563eb);
-}
-
-.badge.green {
-  background: linear-gradient(#34d399, #059669);
-}
-
-.badge.rose {
-  background: linear-gradient(#fb7185, #e11d48);
-}
-
-.badge.amber {
-  background: linear-gradient(#fbbf24, #d97706);
-}
-
 /* ---------- glitch: letters flash in color on arrival and on hover ---------- */
 
 .g-word {
@@ -399,7 +357,7 @@ section {
 
 .g-word > span {
   position: relative;
-  animation: glitch-letter 230ms steps(1, end) var(--d) backwards;
+  animation: glitch-letter 160ms steps(1, end) var(--d) backwards;
 }
 
 .g-word > span::before,
@@ -412,15 +370,17 @@ section {
 }
 
 .g-word > span::after {
-  animation: glitch-block 230ms steps(1, end) var(--d) backwards;
+  animation: glitch-block 160ms steps(1, end) var(--d) backwards;
 }
 
-a:hover .g-word > span {
-  animation: glitch-letter 190ms steps(1, end) calc(var(--r) * 12ms) backwards;
+a:hover .g-word > span,
+.item:hover .g-word > span {
+  animation: glitch-letter 120ms steps(1, end) calc(var(--r) * 5ms) backwards;
 }
 
-a:hover .g-word > span::before {
-  animation: glitch-block 190ms steps(1, end) calc(var(--r) * 12ms) backwards;
+a:hover .g-word > span::before,
+.item:hover .g-word > span::before {
+  animation: glitch-block 120ms steps(1, end) calc(var(--r) * 5ms) backwards;
 }
 
 @keyframes glitch-letter {
