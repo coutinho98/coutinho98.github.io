@@ -128,16 +128,25 @@ const sigma = () =>
     1.45 / 8.6,
   )
 
-// the cart: a basket narrowing to its bottom, a frame from the handle down
-// under it, and two wheels
-const basket = () => [[-0.5, -0.22], [0.7, -0.22], [0.95, 0.5], [-0.72, 0.5]]
-const cartFrame = () => pen([[-1.0, 0.82], [-0.78, 0.82], [-0.5, -0.44], [0.72, -0.44]], 0.06)
-// the basket's wires: thin slats leaning with its sides
-const slats = () =>
-  [-0.38, -0.05, 0.28, 0.6].map((x) => {
-    const lean = x * 0.18
-    return [[x - 0.035, -0.12], [x + 0.035, -0.12], [x + 0.035 + lean, 0.4], [x - 0.035 + lean, 0.4]]
-  })
+// the cart, in the round: a deep basket narrowing to its bottom, the same
+// wires and frame on both its sides, a handle bar across, and four wheels
+const CART = 0.3 // half the basket's depth
+const basket = () => [[-0.52, -0.24], [0.74, -0.24], [1.0, 0.56], [-0.76, 0.56]]
+const cartFrame = () => pen([[-1.0, 0.82], [-0.78, 0.82], [-0.5, -0.46], [0.74, -0.46]], 0.06)
+// the basket's wires: thin slats leaning with its sides, and one across
+const slats = () => [
+  ...[-0.4, -0.06, 0.28, 0.62].map((x) => {
+    const lean = x * 0.2
+    return [[x - 0.035, -0.14], [x + 0.035, -0.14], [x + 0.035 + lean, 0.46], [x - 0.035 + lean, 0.46]]
+  }),
+  roundRect(0.11, 0.17, 1.4, 0.05, 0.02),
+]
+const WHEELS = [-0.34, 0.56]
+// a part on both sides of the cart: [from, to] out from the middle, mirrored
+const bothSides = (outline, plastic, from, to) => [
+  [outline, plastic, from, to],
+  [outline, plastic, -to, -from],
+]
 
 // a polygon turned by a (radians) about [cx, cy]
 const turned = (pts, a, cx = 0, cy = 0) => {
@@ -313,24 +322,31 @@ const OBJECTS = {
   flower: () => [[flower(), 'blue', -BODY, BODY]],
   duck: () => duck(),
   sensei: () => [[sigma(), 'indigo', -BODY, BODY]],
-  // TK7, your workouts on tape: a cassette with its label, window and reels
+  // TK7, your workouts on tape: a cassette with its label, and in its window
+  // a dumbbell where the reels would be
   tk7: () => [
     [roundRect(0, 0, 1.86, 1.2, 0.12), 'rose', -BODY, BODY],
     [roundRect(0, 0.12, 1.46, 0.7, 0.07), 'cream', BODY, BODY + 0.05],
     [roundRect(0, 0.1, 0.96, 0.3, 0.15), 'charcoal', BODY + 0.05, BODY + 0.08],
-    [circle(-0.31, 0.1, 0.13, 40), 'rose', BODY + 0.08, BODY + 0.13],
-    [circle(0.31, 0.1, 0.13, 40), 'rose', BODY + 0.08, BODY + 0.13],
+    [roundRect(0, 0.1, 0.84, 0.05, 0.02), 'cream', BODY + 0.08, BODY + 0.11],
+    ...[-1, 1].flatMap((s) => [
+      [roundRect(s * 0.17, 0.1, 0.035, 0.11, 0.012), 'cream', BODY + 0.08, BODY + 0.12],
+      [roundRect(s * 0.25, 0.1, 0.09, 0.38, 0.03), 'rose', BODY + 0.08, BODY + 0.15],
+      [roundRect(s * 0.345, 0.1, 0.07, 0.26, 0.025), 'rose', BODY + 0.08, BODY + 0.14],
+    ]),
     [[[-0.5, -0.6], [0.5, -0.6], [0.4, -0.34], [-0.4, -0.34]], 'charcoal', BODY, BODY + 0.05],
   ],
   // Mercado: a shopping cart
   mercado: () => [
-    [basket(), 'green', -BODY, BODY],
-    ...slats().map((sl) => [sl, 'forest', BODY, BODY + 0.04]),
-    [cartFrame(), 'charcoal', -BODY * 0.5, BODY * 0.5],
-    [circle(-0.34, -0.68, 0.15, 40), 'charcoal', -BODY * 0.6, BODY * 0.6],
-    [circle(0.56, -0.68, 0.15, 40), 'charcoal', -BODY * 0.6, BODY * 0.6],
-    [circle(-0.34, -0.68, 0.055, 24), 'cream', BODY * 0.6, BODY * 0.6 + 0.04],
-    [circle(0.56, -0.68, 0.055, 24), 'cream', BODY * 0.6, BODY * 0.6 + 0.04],
+    [basket(), 'green', -CART, CART],
+    ...slats().flatMap((sl) => bothSides(sl, 'forest', CART, CART + 0.04)),
+    ...bothSides(cartFrame(), 'charcoal', CART - 0.04, CART + 0.05),
+    [tube([[-0.97, 0.82, -CART], [-0.97, 0.82, CART]], 0.055), 'charcoal'],
+    ...WHEELS.flatMap((x) => [
+      ...bothSides(circle(x, -0.68, 0.15, 40), 'charcoal', CART - 0.06, CART + 0.04),
+      ...bothSides(circle(x, -0.68, 0.055, 24), 'cream', CART + 0.04, CART + 0.08),
+      [tube([[x, -0.68, -CART], [x, -0.68, CART]], 0.03), 'charcoal'],
+    ]),
   ],
   // Clips: a clapperboard, for the cuts
   clips: () => [
