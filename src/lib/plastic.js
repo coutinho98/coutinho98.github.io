@@ -128,60 +128,31 @@ const sigma = () =>
     1.45 / 8.6,
   )
 
-// the eye: an almond with pointed corners, its upper lid, and lashes
-const EYE_TOP = (x) => 0.56 * Math.pow(1 - x * x, 0.8)
-const EYE_BOTTOM = (x) => -0.46 * Math.pow(1 - x * x, 0.8)
-const span = (n, from = -1, to = 1) => Array.from({ length: n + 1 }, (_, i) => from + ((to - from) * i) / n)
-const almond = () => [
-  ...span(80).map((x) => [x, EYE_BOTTOM(x)]),
-  ...span(80).reverse().slice(1, -1).map((x) => [x, EYE_TOP(x)]),
-]
-// the lid: a crescent along the top, thickest in the middle
-const lid = () => [
-  ...span(60, -0.97, 0.97).map((x) => [x, EYE_TOP(x) - 0.05 - 0.16 * (1 - x * x)]),
-  ...span(60, 0.97, -0.97).map((x) => [x * 1.02, EYE_TOP(x) + 0.035]),
-]
-// a lash: a tapered spike out of the lid, square to its edge
-const lash = (x, len) => {
-  const y = EYE_TOP(x) + 0.03 * (1 - x * x)
-  const d = 0.001
-  const [nx, ny] = (() => {
-    const sx = 2 * d
-    const sy = EYE_TOP(x + d) - EYE_TOP(x - d)
-    const l = Math.hypot(sx, sy)
-    return [-sy / l, sx / l]
-  })()
-  const tx = ny
-  const ty = -nx
-  const w = 0.045
-  const lean = x * 0.35 // the outer lashes fan out
-  return [
-    [x - tx * w - nx * 0.04, y - ty * w - ny * 0.04],
-    [x + tx * w - nx * 0.04, y + ty * w - ny * 0.04],
-    [x + nx * len + tx * lean * len, y + ny * len + ty * lean * len],
-  ]
-}
-// thin rays around the pupil
-const rays = (n, r0, r1, w) =>
-  Array.from({ length: n }, (_, i) => {
-    const a = (i / n) * Math.PI * 2 + 0.13
-    const c = Math.cos(a)
-    const s = Math.sin(a)
-    return [
-      [c * r0 - s * w * 0.4, s * r0 + c * w * 0.4],
-      [c * r0 + s * w * 0.4, s * r0 - c * w * 0.4],
-      [c * r1 + s * w, s * r1 - c * w],
-      [c * r1 - s * w, s * r1 + c * w],
-    ]
+// the cart: a basket narrowing to its bottom, a frame from the handle down
+// under it, and two wheels
+const basket = () => [[-0.5, -0.22], [0.7, -0.22], [0.95, 0.5], [-0.72, 0.5]]
+const cartFrame = () => pen([[-1.0, 0.82], [-0.78, 0.82], [-0.5, -0.44], [0.72, -0.44]], 0.06)
+// the basket's wires: thin slats leaning with its sides
+const slats = () =>
+  [-0.38, -0.05, 0.28, 0.6].map((x) => {
+    const lean = x * 0.18
+    return [[x - 0.035, -0.12], [x + 0.035, -0.12], [x + 0.035 + lean, 0.4], [x - 0.035 + lean, 0.4]]
   })
 
-const arrowDown = () => [
-  [-0.15, 0.9], [-0.15, 0.02], [-0.46, 0.02], [0, -0.5], [0.46, 0.02], [0.15, 0.02], [0.15, 0.9],
-].reverse()
+// a polygon turned by a (radians) about [cx, cy]
+const turned = (pts, a, cx = 0, cy = 0) => {
+  const c = Math.cos(a)
+  const n = Math.sin(a)
+  return pts.map(([x, y]) => [cx + (x - cx) * c - (y - cy) * n, cy + (x - cx) * n + (y - cy) * c])
+}
 
-const tray = () => [
-  [-0.9, -0.28], [-0.9, -0.88], [0.9, -0.88], [0.9, -0.28], [0.72, -0.28], [0.72, -0.72], [-0.72, -0.72], [-0.72, -0.28],
-]
+// the clapperboard: a slate, a striped band across its top, and the clapstick
+// hinged at the left, lifted open; the stripes lean like a real one's
+const SLATE_TOP = 0.2
+const HINGE = [-0.9, SLATE_TOP + 0.24]
+const stripes = (y0, h) =>
+  [-0.66, -0.22, 0.22, 0.66].map((x) => [[x - 0.13, y0], [x + 0.09, y0], [x + 0.25, y0 + h], [x + 0.03, y0 + h]])
+const clapstick = (pts) => turned(pts, 0.32, ...HINGE)
 
 // ---------- the rubber duck: ellipsoids, in the round ----------
 
@@ -351,22 +322,24 @@ const OBJECTS = {
     [circle(0.31, 0.1, 0.13, 40), 'rose', BODY + 0.08, BODY + 0.13],
     [[[-0.5, -0.6], [0.5, -0.6], [0.4, -0.34], [-0.4, -0.34]], 'charcoal', BODY, BODY + 0.05],
   ],
-  // Shadys Viewer: an eye
-  viewer: () => [
-    [almond(), 'cream', -BODY, BODY],
-    ...[-0.62, -0.32, 0, 0.32, 0.62].map((x) => [lash(x, 0.2 - Math.abs(x) * 0.07), 'charcoal', -BODY * 0.4, BODY + 0.05]),
-    [circle(0, 0.02, 0.44, 72), 'forest', BODY, BODY + 0.03],
-    [circle(0, 0.02, 0.39, 72), 'green', BODY + 0.03, BODY + 0.06],
-    ...rays(14, 0.2, 0.35, 0.028).map((r) => [r.map(([x, y]) => [x, y + 0.02]), 'mint', BODY + 0.06, BODY + 0.075]),
-    [circle(0, 0.02, 0.18, 48), 'charcoal', BODY + 0.06, BODY + 0.1],
-    [circle(0.13, 0.15, 0.075, 32), 'cream', BODY + 0.1, BODY + 0.12],
-    [circle(-0.1, -0.1, 0.035, 24), 'cream', BODY + 0.1, BODY + 0.115],
-    [lid(), 'green', BODY, BODY + 0.15],
+  // Mercado: a shopping cart
+  mercado: () => [
+    [basket(), 'green', -BODY, BODY],
+    ...slats().map((sl) => [sl, 'forest', BODY, BODY + 0.04]),
+    [cartFrame(), 'charcoal', -BODY * 0.5, BODY * 0.5],
+    [circle(-0.34, -0.68, 0.15, 40), 'charcoal', -BODY * 0.6, BODY * 0.6],
+    [circle(0.56, -0.68, 0.15, 40), 'charcoal', -BODY * 0.6, BODY * 0.6],
+    [circle(-0.34, -0.68, 0.055, 24), 'cream', BODY * 0.6, BODY * 0.6 + 0.04],
+    [circle(0.56, -0.68, 0.055, 24), 'cream', BODY * 0.6, BODY * 0.6 + 0.04],
   ],
-  // Shadys Downloader: an arrow dropping into a tray
-  downloader: () => [
-    [tray(), 'amber', -BODY, BODY],
-    [arrowDown(), 'amber', -BODY * 0.7, BODY * 0.9],
+  // Clips: a clapperboard, for the cuts
+  clips: () => [
+    [roundRect(0, -0.36, 1.8, 1.12, 0.08), 'charcoal', -BODY, BODY],
+    [roundRect(0, SLATE_TOP + 0.01, 1.8, 0.2, 0.02), 'cream', -BODY - 0.01, BODY + 0.01],
+    ...stripes(SLATE_TOP - 0.09, 0.2).map((st) => [st, 'amber', BODY + 0.01, BODY + 0.03]),
+    ...[-0.46, -0.66].map((y) => [roundRect(0, y, 1.4, 0.035, 0.015), 'cream', BODY, BODY + 0.02]),
+    [clapstick(roundRect(0, SLATE_TOP + 0.24, 1.8, 0.2, 0.02)), 'cream', -BODY, BODY],
+    ...stripes(SLATE_TOP + 0.14, 0.2).map((st) => [clapstick(st), 'amber', BODY, BODY + 0.02]),
   ],
 }
 
@@ -789,8 +762,8 @@ const POSES = {
   duck: { yaw: -1.92, tilt: [20, 0], lift: [-0.3, 0.6], size: 1 },
   sensei: { roll: 0.12 },
   tk7: { roll: -0.18 },
-  viewer: { roll: 0.08 },
-  downloader: { roll: -0.06 },
+  mercado: { roll: 0.08 },
+  clips: { roll: 0.1 },
 }
 const poseOf = (name) => ({ ...POSE, ...POSES[name] })
 

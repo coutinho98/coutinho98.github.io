@@ -44,18 +44,22 @@ const MOTION = {
     const up = ph < 0.45 ? smooth(ph / 0.45) : ph < 0.7 ? 1 : ph < 1.35 ? 1 - smooth((ph - 0.7) / 0.65) : 0
     return [0, -2.2 * up * a, 1, 1]
   },
-  // the braces open and close, like a JSON object being expanded
-  viewer(pt, t, a) {
-    const k = (1 - Math.cos(t * 3.2)) / 2
-    return [(pt.p === 0 ? -1.6 : 1.6) * k * a, 0, 1, 1]
+  // the cart rolls forward and back, the basket jiggling over the wheels
+  mercado(pt, t, a) {
+    const dx = Math.sin(t * 4.2) * 1.3 * a
+    const jiggle = pt.p === 2 ? Math.abs(Math.sin(t * 8.4)) * -0.6 * a : 0
+    return [dx, jiggle, 1, 1]
   },
-  // the arrow drops into the tray, again and again
-  downloader(pt, t, a) {
-    if (pt.p === 0) return [0, 0, 1, 1]
-    const ph = mod(t, 1.1) / 1.1
-    const dy = (-3 + 6 * smooth(Math.min(1, ph / 0.75))) * a
-    const fade = ph < 0.15 ? ph / 0.15 : ph > 0.8 ? 1 - (ph - 0.8) / 0.2 : 1
-    return [0, dy, 1 - a * (1 - fade), 1]
+  // the scissors snip: the two pieces close on the pivot and open again
+  clips(pt, t, a) {
+    const ph = mod(t, 0.8) / 0.8
+    const snip = ph < 0.35 ? smooth(ph / 0.35) : 1 - smooth((ph - 0.35) / 0.65)
+    const th = (pt.p < 3 ? 1 : -1) * 0.22 * snip * a
+    const x = pt.x - 12
+    const y = pt.y - 12
+    const c = Math.cos(th)
+    const n = Math.sin(th)
+    return [x * c - y * n - x, x * n + y * c - y, 1, 1]
   },
 }
 

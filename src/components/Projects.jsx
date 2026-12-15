@@ -9,9 +9,9 @@ const shot = (name) => `${import.meta.env.BASE_URL}shots/${name}.webp`
 
 const projects = [
   { id: 'sensei', href: 'https://sensei.app.br', label: 'Sensei', tint: 'indigo', shot: shot('sensei') },
+  { id: 'mercado', href: 'https://2stecnologia.com.br/mercado/', label: 'Mercado', tint: 'green', shot: shot('mercado') },
   { id: 'tk7', href: 'https://tk7.onrender.com/', label: 'TK7', tint: 'rose', shot: shot('tk7') },
-  { id: 'viewer', href: 'https://viewer-ruddy.vercel.app/', label: 'Shadys Viewer', tint: 'green', shot: shot('viewer') },
-  { id: 'downloader', href: 'https://github.com/coutinho98/ShadysDownloader', label: 'Shadys Downloader', tint: 'amber' },
+  { id: 'clips', href: 'https://github.com/coutinho98/clips', label: 'Clips', tint: 'amber', shot: shot('clips') },
 ]
 
 // a chord of the theme per project

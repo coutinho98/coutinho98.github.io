@@ -26,8 +26,8 @@ const content = {
     projects: {
       sensei: 'math & physics exercises',
       tk7: 'workout tracker',
-      viewer: 'JSON viewer',
-      downloader: 'video downloader',
+      clips: 'AI clips from livestreams',
+      mercado: 'point of sale & stock',
     },
     email: 'Send me an email',
     contact: 'Contact',
@@ -56,8 +56,8 @@ const content = {
     projects: {
       sensei: 'exercícios de matemática e física',
       tk7: 'diário de treino',
-      viewer: 'visualizador de JSON',
-      downloader: 'baixador de vídeos',
+      clips: 'cortes de lives com IA',
+      mercado: 'PDV e estoque',
     },
     email: 'Enviar um e-mail',
     contact: 'Contato',

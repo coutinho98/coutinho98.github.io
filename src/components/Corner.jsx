@@ -3,7 +3,7 @@ import { createPlastic } from '../lib/plastic'
 
 // A big plastic object posed in the bottom right corner, bobbing as if
 // afloat: a rubber duck at first, then the object of the last project hovered
-// (a sigma, a cassette, an eye, a download), which stays. It spins with a drag
+// (a sigma, a cart, a cassette, a clapperboard), which stays. It spins with a drag
 // or the scroll wheel and eases back to its pose; spun hard, it glitches. It
 // arrives spinning fast, the glitch fading as it slows down, and every swap
 // goes through a burst of glitch.

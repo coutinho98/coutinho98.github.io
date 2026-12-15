@@ -5,13 +5,17 @@ export const SHAPES = {
   sensei: [
     'M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2',
   ],
-  // Shadys Viewer, JSON: a pair of braces
-  viewer: [
-    'M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1',
-    'M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1',
+  // Mercado, point of sale: a cart, its wheels a dot each, then the basket
+  mercado: ['M8 21h.01', 'M19 21h.01', 'M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12'],
+  // Clips, cutting livestreams: scissors; the upper handle and the lower
+  // blade are one piece, the lower handle and the upper blade the other
+  clips: [
+    'M9 6a3 3 0 1 1-6 0a3 3 0 1 1 6 0z',
+    'M8.12 8.12 12 12',
+    'M14.8 14.8 20 20',
+    'M9 18a3 3 0 1 1-6 0a3 3 0 1 1 6 0z',
+    'M20 4 8.12 15.88',
   ],
-  // Shadys Downloader: the tray, then the arrow head and its shaft
-  downloader: ['M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4', 'm7 10 5 5 5-5', 'M12 15V3'],
 }
 
 // dots along the strokes, one every `spacing` units:
