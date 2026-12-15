@@ -37,7 +37,7 @@ Every word of the intro is a note: hovering or tapping the 30-word intro plays H
 
 - Projects, in page order: Sensei, Mercado, TK7, Clips (four at most; the list should stay short). Only projects that solved a real problem for real users go on the page (no technical tests). Sensei (sensei.app.br, math and physics worksheet generator with paid plans, React, TypeScript, NestJS, Prisma), Mercado (2stecnologia.com.br/mercado, point of sale, stock and NF-e XML import, offline sales; built in partnership with 2S Tecnologia, not as an employee, so 2S is listed under work as Development Partner, 07/26 to present, never as an employee), TK7 (tk7.onrender.com, workout tracker PWA used by Mateus and friends, React + Zustand), Clips (github.com/coutinho98/clips, turns long livestreams into vertical, subtitled short clips: transcription, a local LLM picks the moments, YOLOv8 reframes on the speaker, auto-posting to YouTube Shorts and TikTok; Python, FastAPI, React). brigames-station (co-built with Bruno Guardiani) is kept off the page but is a good interview story.
 - Screenshots in public/shots (960×600 webp): Sensei, TK7, Mercado (Relatórios, dark, demo seed data from a local database, never real store data), Clips (import screen only: its cuts are of third-party livestreams and must not be shown). `public/og.png` is the social preview.
-- Work history: IT Systems intern at Kordsa Brasil, 09/2022 to 09/2024. No CV, metrics, or testimonials yet: do not invent any.
+- Work history: 2S Tecnologia, development partner (not employed), 07/26 to present; freelance fullstack, 09/24 to present; IT Systems intern at Kordsa Brasil, 09/2022 to 09/2024. No CV, metrics, or testimonials yet: do not invent any.
 
 ## Product Principles
 

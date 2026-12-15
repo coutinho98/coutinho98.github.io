@@ -19,6 +19,7 @@ const chords = [0, 5, 14, 21]
 
 // company and end date can be copy keys (translated) or plain text
 const jobs = [
+  { company: '2S Tecnologia', href: 'https://2stecnologia.com.br/', role: 'partner', from: '07/26', to: 'present' },
   { company: 'freelance', role: 'fullstack', from: '09/24', to: 'present' },
   { company: 'Kordsa Brasil', href: 'https://kordsa.com/', role: 'intern', from: '09/22', to: '09/24' },
 ]
