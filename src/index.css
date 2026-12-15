@@ -315,7 +315,11 @@ a.item:focus-visible .arrow {
   color: var(--tint);
 }
 
+/* it takes the whole rest of the row: sized to its text alone it can come up
+   a hair short once the text has risen in letter by letter (see Swap), and
+   then a last word is cut off for nothing */
 .what {
+  flex: 1 1 0;
   min-width: 0;
   overflow: hidden;
   color: var(--muted);
